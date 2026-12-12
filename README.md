@@ -108,10 +108,10 @@ python tests/run_all.py
 
 全部 PASS 即可使用。任一脚本均可单独运行 `--self-test`，例如 `python scripts/product_score.py --self-test`。
 
-## 作者、版本与许可证
+## 作者、用途与许可证
 
-- 作者：草莓朱古力
-- 版本：0.1.0
+- 作者：一只虾球
+- 用途：专门给我好朋友的定制
 - 许可证：MIT（见 LICENSE）
 
 ## 来源致谢

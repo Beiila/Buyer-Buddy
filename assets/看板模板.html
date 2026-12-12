@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看板模板</title>
+<style>
+/* 外观铁规：Apple DESIGN.md（references/09-视觉设计.md）。白银配色（白卡、银边、墨色为唯一动作色，没有蓝）；版式固定：左侧目录 + 右侧圆角板块。
+   只改 <aside> 里的目录文字与 <main> 里的文字与数字，不改本段样式；交付前跑 python scripts/design_check.py check 本文件 */
+:root {
+  --silver: #d2d2d7; --ink: #1d1d1f; --ink-80: #333333; --ink-48: #7a7a7a; --muted-on-dark: #cccccc;
+  --hairline: #e0e0e0; --divider: #f0f0f0; --canvas: #ffffff; --parchment: #f5f5f7; --pearl: #fafafc;
+  --tile: #272729; --tile-2: #2a2a2c; --black: #000000; --chip: #d2d2d7;
+  --r-sm: 8px; --r-md: 11px; --r-lg: 18px; --pill: 9999px; --ease: cubic-bezier(0.4, 0, 0.6, 1); --dur: 0.3s;
+  --s-1: 8px; --s-2: 12px; --s-3: 17px; --s-4: 24px; --s-5: 32px; --s-6: 48px; --toc: 260px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "SF Pro Text", "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px; font-weight: 400; line-height: 1.47; letter-spacing: -0.374px; color: var(--ink); background: var(--parchment); -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.28px; }
+h2 { font-size: 34px; font-weight: 600; line-height: 1.47; letter-spacing: -0.374px; }
+h3 { font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; }
+p { margin: 0 0 var(--s-3); }
+ol, ul { margin: 0; padding-left: var(--s-4); }
+li { margin: 0 0 var(--s-1); }
+.lead { font-size: 28px; font-weight: 400; line-height: 1.14; letter-spacing: 0.196px; color: var(--ink-80); }
+.caption { font-size: 14px; line-height: 1.43; letter-spacing: -0.224px; color: var(--ink-48); }
+.fine { font-size: 12px; line-height: 1.43; letter-spacing: -0.12px; color: var(--ink-80); }
+a { color: var(--ink); text-decoration: none; transition: color var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+a:hover { text-decoration: underline; }
+.mt-4 { margin-top: var(--s-4); }
+.mt-5 { margin-top: var(--s-5); }
+.center { text-align: center; }
+/* 版式：左侧目录吸顶满高；右侧每个区块一张白底、1px 银边、18px 圆角、无投影的卡；页面底色 #f5f5f7 通到两边 */
+.layout { display: grid; grid-template-columns: var(--toc) minmax(0, 1fr); min-height: 100vh; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--canvas); border-right: 1px solid var(--silver); padding: var(--s-5) var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); }
+.toc .brand { display: block; font-size: 17px; font-weight: 600; line-height: 1.24; letter-spacing: -0.374px; color: var(--ink); }
+.toc .brand:hover { text-decoration: none; color: var(--ink-80); }
+.toc .caption { margin: calc(-1 * var(--s-3)) 0 0; }
+.toc nav ol { list-style: none; padding: 0; margin: 0; }
+.toc nav li { margin: 0; }
+.toc nav a { display: block; padding: var(--s-1) var(--s-2); border-radius: var(--r-sm); font-size: 14px; line-height: 1.43; letter-spacing: -0.224px; color: var(--ink-80); transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.toc nav a:hover { background: var(--parchment); text-decoration: none; }
+.toc nav a.current { color: var(--ink); font-weight: 600; background: var(--divider); }
+.toc .foot { margin-top: auto; }
+.content { padding: var(--s-5) var(--s-6); max-width: 1076px; }
+.panel { background: var(--canvas); border: 1px solid var(--silver); border-radius: var(--r-lg); padding: var(--s-5); }
+.panel + .panel { margin-top: var(--s-4); }
+.panel-dark { background: var(--tile); border-color: var(--tile); color: var(--canvas); }
+.panel-dark .caption, .panel-dark .lead { color: var(--muted-on-dark); }
+.panel-dark a { color: var(--canvas); }
+/* 按钮：主按钮 = 墨色胶囊；次按钮 = 透明胶囊银边；工具按钮 = 墨色 8px。按下 scale(0.95)；所有状态切换 0.3s 平滑过渡 */
+.btn { display: inline-block; background: var(--ink); color: var(--canvas); font-size: 17px; line-height: 1.47; padding: 11px 22px; border-radius: var(--pill); border: 1px solid var(--ink); min-height: 44px;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.btn:hover { background: var(--ink-80); border-color: var(--ink-80); text-decoration: none; }
+.btn:active { transform: scale(0.95); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--silver); }
+.btn-ghost:hover { background: var(--parchment); border-color: var(--silver); color: var(--ink); }
+.btn-utility { display: inline-block; background: var(--ink); color: var(--canvas); font-size: 14px; line-height: 1.29; letter-spacing: -0.224px; padding: 8px 15px; border-radius: var(--r-sm); transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.btn-utility:hover { background: var(--ink-80); text-decoration: none; }
+.btn-utility:active { transform: scale(0.95); }
+.actions { display: flex; gap: var(--s-2); justify-content: center; flex-wrap: wrap; margin-top: var(--s-4); }
+/* KPI 卡：白底银边 18px 圆角无投影；深色板块里用 #2a2a2c */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+.card { background: var(--canvas); border: 1px solid var(--silver); border-radius: var(--r-lg); padding: var(--s-4); }
+.panel-dark .card { background: var(--tile-2); border-color: var(--tile-2); }
+.card .kpi { font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.28px; font-variant-numeric: tabular-nums; }
+.card .delta { font-size: 17px; font-weight: 600; line-height: 1.24; letter-spacing: -0.374px; margin-top: var(--s-1); }
+.card .label { font-size: 14px; line-height: 1.43; letter-spacing: -0.224px; color: var(--ink-48); margin-top: var(--s-1); }
+.panel-dark .card .label { color: var(--muted-on-dark); }
+/* 表：18px 圆角细线框、表头浅灰、细线分行、数字右对齐。好坏不用红绿也不用蓝：最好的一行加粗 + 实底墨色胶囊「最佳」，最差的一行描边胶囊「最弱」 */
+.table-card { margin-top: var(--s-4); background: var(--canvas); border: 1px solid var(--silver); border-radius: var(--r-lg); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--s-2) var(--s-3); text-align: left; vertical-align: top; }
+th { font-weight: 600; letter-spacing: -0.374px; background: var(--parchment); border-bottom: 1px solid var(--hairline); color: var(--ink-80); }
+td { border-bottom: 1px solid var(--divider); }
+tbody tr { transition: background-color var(--dur) var(--ease); }
+tbody tr:hover { background: var(--pearl); }
+tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.best td { font-weight: 600; }
+tr.worst td { font-weight: 400; }
+.tag { display: inline-block; font-size: 12px; line-height: 1.0; letter-spacing: -0.12px; padding: 4px 9px; border-radius: var(--pill); border: 1px solid var(--ink); margin-left: var(--s-1); vertical-align: middle; }
+.tag-best { background: var(--ink); color: var(--canvas); }
+.tag-worst { background: var(--canvas); color: var(--ink); border-color: var(--silver); }
+.product-shot img { display: block; max-width: 100%; border-radius: var(--r-sm); box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0; } /* 唯一允许的投影：产品图 */
+.footer { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--silver); }
+.footer p { margin: 0; }
+/* 切换动效：首屏以下的板块进入视口时淡入上移 12px（脚本加 .in）；无脚本、打印、系统关闭动效时直接显示 */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media print { .js .reveal { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0.01ms !important; } .js .reveal { opacity: 1; transform: none; } }
+@media (max-width: 1068px) { :root { --toc: 220px; } .content { padding: var(--s-4); } h1, .card .kpi { font-size: 34px; } .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 833px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--silver); flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-3) var(--s-4); }
+  .toc .caption, .toc .foot { display: none; }
+  .toc nav ol { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .panel { padding: var(--s-4); } h2 { font-size: 28px; } .lead { font-size: 24px; }
+}
+@media (max-width: 640px) { h1 { font-size: 28px; } .cards { grid-template-columns: 1fr; } .lead { font-size: 21px; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="toc">
+  <a class="brand" href="#top">品类周看板</a>
+  <p class="caption">2026 年第 50 周 · 自营</p>
+  <nav aria-label="目录"><ol>
+    <li><a class="current" href="#top">本周结论</a></li>
+    <li><a href="#kpi">三个数</a></li>
+    <li><a href="#detail">环比明细</a></li>
+    <li><a href="#next">下一步三条</a></li>
+  </ol></nav>
+  <p class="fine foot">数据来源：商家后台导出</p>
+</aside>
+<main class="content">
+  <section class="panel center" id="top">
+    <p class="caption">2026 年第 50 周 · 自营 · 数据来源：商家后台导出</p>
+    <h1>本周 GMV 12.8 万，环比 +11.3%</h1>
+    <p class="lead mt-4">支付率拉动，退款率回落 1.1 pp；周转 38 天，高于 30 天目标。</p>
+    <div class="actions"><a class="btn" href="#detail">看明细</a><a class="btn btn-ghost" href="#next">下一步</a></div>
+  </section>
+  <section class="panel panel-dark reveal" id="kpi">
+    <h2 class="center">三个数</h2>
+    <div class="cards mt-5">
+      <div class="card"><div class="kpi">12.8 万</div><div class="delta">+11.3%</div><div class="label">GMV（实付口径）</div></div>
+      <div class="card"><div class="kpi">5.1%</div><div class="delta">−1.1 pp</div><div class="label">退款率（含仅退款）</div></div>
+      <div class="card"><div class="kpi">38 天</div><div class="delta">目标 30 天</div><div class="label">库存周转</div></div>
+    </div>
+  </section>
+  <section class="panel reveal" id="detail">
+    <h2>环比：支付率最强，周转最弱</h2>
+    <div class="table-card"><table>
+      <thead><tr><th>指标</th><th class="num">本周</th><th class="num">上周</th><th class="num">环比</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>GMV（万）</td><td class="num">12.8</td><td class="num">11.5</td><td class="num">+11.3%</td><td>达标</td></tr>
+        <tr class="best"><td>支付率</td><td class="num">78.0%</td><td class="num">71.5%</td><td class="num">+6.5 pp</td><td>最强一环<span class="tag tag-best">最佳</span></td></tr>
+        <tr><td>退款率</td><td class="num">5.1%</td><td class="num">6.2%</td><td class="num">−1.1 pp</td><td>回落</td></tr>
+        <tr class="worst"><td>周转天数</td><td class="num">38</td><td class="num">35</td><td class="num">+3 天</td><td>高于目标<span class="tag tag-worst">最弱</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption mt-4">率类指标的环比按百分点（pp）；只标最好与最差各一行（加粗 + 「最佳」/「最弱」），不着色。</p>
+  </section>
+  <section class="panel reveal" id="next">
+    <h2>下一步三条</h2>
+    <ol class="mt-4">
+      <li>周转：对 3 个 SKU 做清仓价测算（scripts/pricing.py），本周内给出保本价。</li>
+      <li>支付率：把本周的支付页改动固化进活动模板。</li>
+      <li>退款：复查退款原因前三，下周复盘表单列。</li>
+    </ol>
+    <div class="actions"><a class="btn-utility" href="#top">回到顶部</a></div>
+  </section>
+  <footer class="footer">
+    <p class="fine">口径：GMV 为实付口径，退款含仅退款（references/口径记录.md）。本页外观按 Apple DESIGN.md；验收：python scripts/design_check.py check 本文件。</p>
+  </footer>
+</main>
+</div>
+<script>
+/* 切换动效：板块进入视口时淡入上移；左侧目录随滚动高亮当前板块。不支持 IntersectionObserver 或系统关闭动效时直接显示 */
+document.documentElement.classList.add('js');
+(function () {
+  var items = document.querySelectorAll('.reveal'), byId = {};
+  var links = document.querySelectorAll('.toc nav a[href^="#"]');
+  links.forEach(function (l) { byId[l.getAttribute('href').slice(1)] = l; });
+  function setCurrent(id) {
+    if (!byId[id]) { return; }
+    links.forEach(function (l) { l.classList.remove('current'); });
+    byId[id].classList.add('current');
+  }
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function (el) { el.classList.add('in'); }); return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  items.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add('in'); } else { io.observe(el); }
+  });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { setCurrent(e.target.id); } });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+})();
+</script>
+</body>
+</html>

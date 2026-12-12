@@ -1,0 +1,59 @@
+MIT License
+
+Copyright (c) 2026 草莓朱古力
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------
+第三方来源（Third-party notices）
+----------------------------------------------------------------------
+
+1. scripts/product_score.py, pricing.py, inventory.py, diagnose.py,
+   compliance.py, title_gen.py, platform_fees.py
+   原样复制自 https://github.com/g305595965/cn-ecommerce-ops
+   MIT License, Copyright (c) 2026 g305595965
+
+2. references/Apple-DESIGN.md
+   原样复制自 https://github.com/VoltAgent/awesome-design-md
+   （文件 design-md/apple/DESIGN.md）
+   MIT License, Copyright (c) 2026 VoltAgent
+   references/09-视觉设计.md、assets/看板模板.html、scripts/design_check.py
+   为据其规则自写，不含原文。
+
+3. references/ 中标注「改写自」的内容，方法来源如下，均为重写，不含原文：
+   - saltandsilicon/game-theorist (MIT)
+   - feichanggege/ecommerce-visual-copywriting-skill (MIT)
+   - xiaofengShi/prompt-thinking-toolkit (MIT)
+   - FirstPrincipleCodex-OS-Skill (Apache-2.0)
+   - obra/superpowers (MIT)
+   - problem-decomposition-skill, least-to-most (MIT)
+   - strategy-frameworks (MIT)
+   - alchaincyf/huashu-design (MIT)
+   - ui-ux-pro-max-skill, ppt-agent-skill (MIT)
+   - agentskills/agentskills (Apache-2.0)
+   - win4r/skill-creator (Apache-2.0), VoltAgent/awesome-agent-skills (MIT)
+   - car-lease-negotiator、1688-source-suppliers（无 LICENSE；仅方法重写为
+     references/11-基础知识库.md 的通用逻辑，不含原文与代码）
+   - dx2020z/ad-redline-guardian (MIT)：对照其 110 词公开词库，把内置词库
+     未覆盖的 35 词按本 skill 的 P0 / P1 / P2 重新分级并配改法，写成
+     references/违禁词补充.md；不含其文件结构与代码
+
+4. 以下仓库仅借鉴思路，未收录任何文字或代码：
+   anthropics/skills（根目录无 LICENSE）、analyzing-business-strategy-skill、
+   taishang-laojun（CC BY-NC，未使用）。

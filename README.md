@@ -15,7 +15,7 @@
 ```text
 # 前置条件（仅首次使用时执行）
 1. 检查本机是否已安装 skill「Buyer's Buddy」（jd-caixiao-copilot）。
-2. 未安装：到 GitHub 下载并安装（地址：<你的 skill 仓库链接>），装好后再继续。
+2. 未安装：到 GitHub 下载并安装（https://github.com/Beiila/Buyer-Buddy）装好后再继续。
 3. 已安装：以本机该 skill 的最新版本为准回答与跑数，不用内置版本或其他来源的版本覆盖。
 4. 检查完成后，在结果中注明实际使用的 skill 名称与版本（版本见 SKILL.md 开头的 version 字段）。
 5. 下载失败、安装异常或版本无法确认：暂停并报告原因，不继续跑数，等我确认后再处理。
